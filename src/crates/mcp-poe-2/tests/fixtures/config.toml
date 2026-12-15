@@ -1,0 +1,3 @@
+log_level = "warn"
+max_results = 7
+page_size = 3

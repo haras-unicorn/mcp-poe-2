@@ -1,0 +1,287 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Config",
+  "description": "What the server runs with. Every key can be set in the configuration file,\nand in the environment as `MCP_POE_2__<KEY>`, for example `MCP_POE_2__POB_SRC`.",
+  "type": "object",
+  "properties": {
+    "dps_stats": {
+      "description": "The stats that the dps section of `inspect` reports for a skill, as\nPath of Building names them",
+      "type": "array",
+      "default": [
+        "FullDPS",
+        "CombinedDPS",
+        "TotalDPS",
+        "TotalDotDPS",
+        "WithIgniteDPS",
+        "WithBleedDPS",
+        "WithPoisonDPS",
+        "CullingDPS",
+        "AverageHit",
+        "Speed",
+        "HitChance",
+        "CritChance",
+        "CritMultiplier"
+      ],
+      "items": {
+        "type": "string"
+      }
+    },
+    "headline_stats": {
+      "description": "The stats a calculation reports when the caller does not name any",
+      "type": "array",
+      "default": [
+        "FullDPS",
+        "CombinedDPS",
+        "TotalDPS",
+        "TotalDotDPS",
+        "AverageHit",
+        "Speed",
+        "CritChance",
+        "CritMultiplier",
+        "HitChance",
+        "Life",
+        "Mana",
+        "EnergyShield",
+        "Armour",
+        "Evasion",
+        "Spirit",
+        "SpiritUnreserved",
+        "FireResist",
+        "ColdResist",
+        "LightningResist",
+        "ChaosResist",
+        "TotalEHP",
+        "MovementSpeedMod",
+        "Str",
+        "Dex",
+        "Int"
+      ],
+      "items": {
+        "type": "string"
+      }
+    },
+    "item_categories": {
+      "description": "The poe.ninja categories of unique items, which are priced one by one,\nthat are searched for prices when the caller names none. A category the\ncaller names is looked for here first, and in the exchange otherwise.",
+      "type": "array",
+      "default": [
+        "UniqueWeapons",
+        "UniqueArmours",
+        "UniqueAccessories",
+        "UniqueJewels",
+        "UniqueFlasks"
+      ],
+      "items": {
+        "type": "string"
+      }
+    },
+    "league": {
+      "description": "The league that prices are for when the caller names none, by the name\npoe.ninja shows, for example `Standard`. It changes every league, and\nthe answer to a league poe.ninja has no prices for lists the ones it has.",
+      "type": "string",
+      "default": "Conquerors of Wraeclast"
+    },
+    "link_cache_seconds": {
+      "description": "How long the code of a build that is read from a link is kept before the\nlink is asked again, in seconds. A build on a page changes about as often\nas the game does, and a tool asks for it again with every page of an\nanswer.",
+      "type": "integer",
+      "format": "uint64",
+      "default": 3600,
+      "minimum": 0
+    },
+    "log_level": {
+      "description": "What to log, as a level like `info` or a filter like `warn,mcp_poe_2=debug`",
+      "type": "string",
+      "default": "info"
+    },
+    "max_code_bytes": {
+      "description": "The longest PoB code accepted, in bytes",
+      "type": "integer",
+      "format": "uint",
+      "default": 1048576,
+      "minimum": 0
+    },
+    "max_console_lines": {
+      "description": "The most distinct messages kept from what PoB prints while it works",
+      "type": "integer",
+      "format": "uint",
+      "default": 200,
+      "minimum": 0
+    },
+    "max_inflated_bytes": {
+      "description": "The most a PoB code may inflate to, in bytes",
+      "type": "integer",
+      "format": "uint",
+      "default": 67108864,
+      "minimum": 0
+    },
+    "max_links_kept": {
+      "description": "How many links have their code kept at once",
+      "type": "integer",
+      "format": "uint64",
+      "default": 64,
+      "minimum": 0
+    },
+    "max_pages_kept": {
+      "description": "How many calculated answers are kept at once, which is how many lists the\npages are cut from. The least used go first.",
+      "type": "integer",
+      "format": "uint64",
+      "default": 64,
+      "minimum": 0
+    },
+    "max_power_reach": {
+      "description": "The furthest `report` may be asked to look, in passive points",
+      "type": "integer",
+      "format": "uint32",
+      "default": 8,
+      "minimum": 0
+    },
+    "max_price_bytes": {
+      "description": "The most that poe.ninja may answer with, in bytes",
+      "type": "integer",
+      "format": "uint",
+      "default": 8388608,
+      "minimum": 0
+    },
+    "max_results": {
+      "description": "The most results a lookup returns",
+      "type": "integer",
+      "format": "uint",
+      "default": 25,
+      "minimum": 0
+    },
+    "ninja_contact": {
+      "description": "How poe.ninja can reach whoever runs this server, for example an email\naddress or a link. poe.ninja asks the programs that use its API to say\nwho they are, so it is added to the name the server gives poe.ninja, and\nto nobody else. Leave it out to give only the name and version.",
+      "type": ["string", "null"],
+      "default": null
+    },
+    "ninja_url": {
+      "description": "Where poe.ninja's API starts, without a trailing slash",
+      "type": "string",
+      "default": "https://poe.ninja/poe2/api"
+    },
+    "optimize_evaluations": {
+      "description": "The most calculations a search of `optimize` makes, which is what a\ncaller may lower and not raise",
+      "type": "integer",
+      "format": "uint32",
+      "default": 5000,
+      "minimum": 0
+    },
+    "optimize_min_gain": {
+      "description": "How much better a result of `optimize` has to be than what it started\nfrom for a move to count, as a share of the stat. It keeps the search\nfrom making changes for a gain that is noise.",
+      "type": "number",
+      "format": "double",
+      "default": 0.0005
+    },
+    "optimize_reach": {
+      "description": "How many passive points away a node may be for `optimize` to take it.\nA node further away takes the nodes on the way with it, and the search\ndrops that many to pay for it.",
+      "type": "integer",
+      "format": "uint32",
+      "default": 2,
+      "minimum": 0
+    },
+    "optimize_seconds": {
+      "description": "The longest a search of `optimize` runs, in seconds, which is what a\ncaller may lower and not raise",
+      "type": "integer",
+      "format": "uint64",
+      "default": 30,
+      "minimum": 0
+    },
+    "optimize_verify": {
+      "description": "How many moves that look best `optimize` calculates for real in each\nround, out of the many that its estimates rank",
+      "type": "integer",
+      "format": "uint",
+      "default": 40,
+      "minimum": 0
+    },
+    "page_cache_seconds": {
+      "description": "How long what a tool calculated is kept, in seconds, so that the next\npage of it does not calculate it again",
+      "type": "integer",
+      "format": "uint64",
+      "default": 900,
+      "minimum": 0
+    },
+    "page_size": {
+      "description": "How many items a page of a long answer holds, in every tool that takes\na `page`",
+      "type": "integer",
+      "format": "uint",
+      "default": 30,
+      "minimum": 0
+    },
+    "pob_src": {
+      "description": "A checkout of the source of Path of Building for Path of Exile 2 to use\ninstead of the one in the binary, for trying another version. The source\nis the game data and the calculation engine.",
+      "type": ["string", "null"],
+      "default": null
+    },
+    "power_reach": {
+      "description": "How many passive points away a node may be for `report` to score it when\nthe caller names no distance. Every node scored is a calculation, so a\nbigger number is slower.",
+      "type": "integer",
+      "format": "uint32",
+      "default": 4,
+      "minimum": 0
+    },
+    "price_cache_seconds": {
+      "description": "How long a price list is kept before poe.ninja is asked again, in\nseconds. poe.ninja refreshes its Path of Exile 2 prices about once an\nhour and blocks clients that ask too much, so this is also what keeps a\nchatty AI from being refused.",
+      "type": "integer",
+      "format": "uint64",
+      "default": 3600,
+      "minimum": 0
+    },
+    "price_categories": {
+      "description": "The poe.ninja exchange categories, of things that are traded in bulk,\nthat are searched for prices when the caller names none",
+      "type": "array",
+      "default": [
+        "Currency",
+        "Fragments",
+        "Abyss",
+        "UncutGems",
+        "LineageSupportGems",
+        "Essences",
+        "SoulCores",
+        "Idols",
+        "Runes",
+        "Ritual"
+      ],
+      "items": {
+        "type": "string"
+      }
+    },
+    "request_timeout_seconds": {
+      "description": "How long to wait for poe.ninja, in seconds",
+      "type": "integer",
+      "format": "uint64",
+      "default": 20,
+      "minimum": 0
+    },
+    "search_slack": {
+      "description": "How many letters more than its own length the letters of a word of a\nsearch may be spread over in a name. A word with letters missing still\nmatches, and a bigger number lets more of them be missing, and lets more\nnonsense match too.",
+      "type": "integer",
+      "format": "uint32",
+      "default": 2,
+      "minimum": 0
+    },
+    "stat_tolerance": {
+      "description": "A stat that moves by less than this did not change",
+      "type": "number",
+      "format": "double",
+      "default": 1e-9
+    },
+    "table_page_size": {
+      "description": "How many lines a page of text holds, such as the lines that show how a\nstat was worked out. A line is shorter than the items of a list, so this\nis more than `page_size`.",
+      "type": "integer",
+      "format": "uint",
+      "default": 40,
+      "minimum": 0
+    },
+    "thin_listings": {
+      "description": "A unique item with fewer for sale than this is called thin as well",
+      "type": "integer",
+      "format": "uint64",
+      "default": 3,
+      "minimum": 0
+    },
+    "thin_volume": {
+      "description": "An exchange price with less traded than this, in divine orbs, is called\nthin: it comes from a few trades and may be far off",
+      "type": "number",
+      "format": "double",
+      "default": 1.0
+    }
+  }
+}
