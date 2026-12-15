@@ -1,0 +1,254 @@
+{
+  "maximize": "CombinedDPS",
+  "searches": [
+    {
+      "kind": "passives",
+      "before": 19888377.084713437,
+      "after": 25156521.443977397,
+      "moves": [
+        {
+          "what": "dropped Battle Dance, Catapult and took Vile Wounds, which is 2 passive points",
+          "changes": [
+            {
+              "change": "deallocate_node",
+              "node": "3608"
+            },
+            {
+              "change": "deallocate_node",
+              "node": "9472"
+            },
+            {
+              "change": "allocate_node",
+              "node": "30695"
+            }
+          ]
+        },
+        {
+          "what": "dropped Attack Area, Lunaris' Despair and took Shock Effect, which is 2 passive points",
+          "changes": [
+            {
+              "change": "deallocate_node",
+              "node": "31991"
+            },
+            {
+              "change": "deallocate_node",
+              "node": "53835"
+            },
+            {
+              "change": "allocate_node",
+              "node": "50701"
+            }
+          ]
+        },
+        {
+          "what": "dropped Attack Area, Freeze Buildup and took Frazzled, which is 2 passive points",
+          "changes": [
+            {
+              "change": "deallocate_node",
+              "node": "36070"
+            },
+            {
+              "change": "deallocate_node",
+              "node": "23209"
+            },
+            {
+              "change": "allocate_node",
+              "node": "32301"
+            }
+          ]
+        },
+        {
+          "what": "dropped Reduced Movement Penalty and took Critical Hit Damage, which is 1 passive points",
+          "changes": [
+            {
+              "change": "deallocate_node",
+              "node": "58827"
+            },
+            {
+              "change": "allocate_node",
+              "node": "33946"
+            }
+          ]
+        },
+        {
+          "what": "dropped Reduced Movement Penalty, Battle-hardened and took Attack Speed, which is 2 passive points",
+          "changes": [
+            {
+              "change": "deallocate_node",
+              "node": "27240"
+            },
+            {
+              "change": "deallocate_node",
+              "node": "56910"
+            },
+            {
+              "change": "allocate_node",
+              "node": "41171"
+            }
+          ]
+        },
+        {
+          "what": "dropped Armour and Evasion, Projectile Damage and took Projectile Damage if Melee Hit, which is 2 passive points",
+          "changes": [
+            {
+              "change": "deallocate_node",
+              "node": "47150"
+            },
+            {
+              "change": "deallocate_node",
+              "node": "14045"
+            },
+            {
+              "change": "allocate_node",
+              "node": "46705"
+            }
+          ]
+        },
+        {
+          "what": "dropped Projectile Damage and took Attack Speed, which is 1 passive points",
+          "changes": [
+            {
+              "change": "deallocate_node",
+              "node": "65176"
+            },
+            {
+              "change": "allocate_node",
+              "node": "6596"
+            }
+          ]
+        },
+        {
+          "what": "dropped Feel no Pain and took Ailment Effect, which is 1 passive points",
+          "changes": [
+            {
+              "change": "deallocate_node",
+              "node": "44836"
+            },
+            {
+              "change": "allocate_node",
+              "node": "36298"
+            }
+          ]
+        },
+        {
+          "what": "dropped Armour and Evasion and took Elemental Attack Damage, which is 1 passive points",
+          "changes": [
+            {
+              "change": "deallocate_node",
+              "node": "38779"
+            },
+            {
+              "change": "allocate_node",
+              "node": "21495"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "support_gems",
+      "before": 19888377.084713437,
+      "after": 37399260.28275871,
+      "moves": [
+        {
+          "what": "put Zerphi's Infamy in the place of Oisin's Oath in skill group 1",
+          "changes": [
+            {
+              "change": "remove_gem",
+              "group": 1,
+              "gem": "Oisin's Oath"
+            },
+            {
+              "change": "set_gem",
+              "group": 1,
+              "gem": "Zerphi's Infamy",
+              "quality": 0
+            }
+          ]
+        },
+        {
+          "what": "put Garukhan's Resolve in the place of Rigwald's Ferocity in skill group 1",
+          "changes": [
+            {
+              "change": "remove_gem",
+              "group": 1,
+              "gem": "Rigwald's Ferocity"
+            },
+            {
+              "change": "set_gem",
+              "group": 1,
+              "gem": "Garukhan's Resolve",
+              "quality": 0
+            }
+          ]
+        },
+        {
+          "what": "put Rageforged I in the place of Elemental Armament II in skill group 1",
+          "changes": [
+            {
+              "change": "remove_gem",
+              "group": 1,
+              "gem": "Elemental Armament II"
+            },
+            {
+              "change": "set_gem",
+              "group": 1,
+              "gem": "Rageforged I",
+              "quality": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "uniques",
+      "before": 19888377.084713437,
+      "after": 32878857.03888467,
+      "moves": [
+        {
+          "what": "put Flesh Crucible (variant 15) in Jewel 46882",
+          "changes": [
+            {
+              "change": "set_item",
+              "slot": "Jewel 46882",
+              "unique": "Flesh Crucible",
+              "variant": "15"
+            }
+          ]
+        },
+        {
+          "what": "put Sunsplinter (variant 8) in Weapon 2 Swap",
+          "changes": [
+            {
+              "change": "set_item",
+              "slot": "Weapon 2 Swap",
+              "unique": "Sunsplinter",
+              "variant": "8"
+            }
+          ]
+        },
+        {
+          "what": "put Heart of the Well (variant 12) in Jewel 20785",
+          "changes": [
+            {
+              "change": "set_item",
+              "slot": "Jewel 20785",
+              "unique": "Heart of the Well",
+              "variant": "12"
+            }
+          ]
+        },
+        {
+          "what": "put The Auspex in Body Armour",
+          "changes": [
+            {
+              "change": "set_item",
+              "slot": "Body Armour",
+              "unique": "The Auspex"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
