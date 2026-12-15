@@ -1,0 +1,23 @@
+[package]
+name = "mcp-poe-2-pob"
+version = "0.1.0"
+description.workspace = true
+repository.workspace = true
+authors.workspace = true
+license.workspace = true
+readme.workspace = true
+edition.workspace = true
+# NOTE: the blob is ignored by git, since it is made when publishing, and cargo
+# leaves ignored files out of a package unless it is told to take them
+include = ["src", "build.rs", "pob/pob.tar.br"]
+
+[lints]
+workspace = true
+
+[dependencies]
+brotli = "9.1.6"
+
+[build-dependencies]
+anyhow = "1.0.105"
+brotli = "9.1.6"
+flate2 = "1.1.11"

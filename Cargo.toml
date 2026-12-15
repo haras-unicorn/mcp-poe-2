@@ -1,0 +1,59 @@
+[workspace]
+resolver = "3"
+members = ["src/crates/*"]
+
+[workspace.package]
+description = "Path of Exile 2 build planning with Path of Building's own calculations."
+repository = "https://github.com/haras-unicorn/mcp-poe-2"
+authors = ["haras-unicorn"]
+license = "MIT"
+readme = "README.md"
+edition = "2024"
+
+[workspace.lints.rust]
+unsafe_code = "deny"
+missing_docs = "deny"
+
+[workspace.lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+unreachable = "deny"
+todo = "deny"
+unimplemented = "deny"
+arithmetic_side_effects = "deny"
+indexing_slicing = "deny"
+string_slice = "deny"
+as_conversions = "deny"
+dbg_macro = "deny"
+print_stdout = "deny"
+print_stderr = "deny"
+undocumented_unsafe_blocks = "deny"
+allow_attributes_without_reason = "deny"
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = 3
+strip = true
+
+[profile.ci]
+inherits = "release"
+lto = false
+codegen-units = 16
+opt-level = 1
+
+[profile.dev]
+debug = 1
+
+[profile.dev.package."*"]
+opt-level = 3
+
+# NOTE: the build script of mcp-poe-2-pob compresses tens of megabytes, which takes
+# minutes when the compressor is not optimized, and build scripts and what they
+# use are not optimized unless they are told to be
+[profile.dev.build-override]
+opt-level = 3
+
+[profile.release.build-override]
+opt-level = 3
