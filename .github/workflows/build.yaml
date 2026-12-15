@@ -1,0 +1,55 @@
+{
+  "jobs":
+    {
+      "build":
+        {
+          "runs-on": "${{ matrix.os }}",
+          "steps":
+            [
+              { "uses": "actions/checkout@v4", "with": { "fetch-depth": 0 } },
+              {
+                "uses": "cachix/install-nix-action@v31",
+                "with":
+                  {
+                    "extra_nix_config":
+                      "experimental-features = nix-command flakes
+                      auto-allocate-uids cgroups\nauto-allocate-uids = true\n",
+                  },
+              },
+              {
+                "uses": "cachix/cachix-action@v15",
+                "with":
+                  {
+                    "authToken": "${{ secrets.CACHIX_AUTH_TOKEN }}",
+                    "extraPullNames": "haras-releases",
+                    "name": "haras",
+                  },
+              },
+              {
+                "if": "runner.os == 'Linux'",
+                "name": "Allow unprivileged user namespaces",
+                "run":
+                  "if [ -e
+                  /proc/sys/kernel/apparmor_restrict_unprivileged_userns ];
+                  then\n  sudo sysctl -w
+                  kernel.apparmor_restrict_unprivileged_userns=0\nfi\n",
+              },
+              { "run": "nix build --show-trace .#mcp-poe-2" },
+              {
+                "env": { "GH_TOKEN": "${{ secrets.GITHUB_TOKEN }}" },
+                "run":
+                  "asset=\"mcp-poe-2-$GITHUB_REF_NAME-$(uname -m)-linux\"\ntar
+                  --create --gzip --file \"$asset.tar.gz\" \\\n  --directory
+                  result bin/mcp-poe-2 share/licenses\nsha256sum
+                  \"$asset.tar.gz\" > \"$asset.tar.gz.sha256\"\ngh release
+                  upload \"$GITHUB_REF_NAME\" \\\n  \"$asset.tar.gz\"
+                  \"$asset.tar.gz.sha256\" --clobber\n",
+              },
+            ],
+          "strategy": { "matrix": { "os": ["ubuntu-latest"] } },
+        },
+    },
+  "name": "build",
+  "on": { "push": { "tags": ["v[0-9]+.*"] } },
+  "permissions": { "contents": "write" },
+}

@@ -1,0 +1,25 @@
+[workspace]
+# NOTE: the check of the public API would compile the crate, which needs
+# LuaJIT, and mcp-poe-2 is an application with a library inside and not a library
+semver_check = false
+# NOTE: the blob of mcp-poe-2-pob is ignored by git and made by the workflow
+# right before this runs, so `cargo publish` sees it as an uncommitted change
+# and refuses. It is the one file that is meant to be dirty. Not `allow_dirty`,
+# which is for the changes release-plz itself makes and not for `cargo publish`
+publish_allow_dirty = true
+git_tag_name = "v{{ version }}"
+git_release_name = "v{{ version }}"
+
+[[package]]
+name = "mcp-poe-2"
+changelog_path = "./CHANGELOG.md"
+version_group = "mcp-poe-2"
+
+# NOTE: the two crates are one release: they share the version, and the tag,
+# the GitHub release and the changelog are mcp-poe-2's
+[[package]]
+name = "mcp-poe-2-pob"
+version_group = "mcp-poe-2"
+git_tag_enable = false
+git_release_enable = false
+changelog_update = false
