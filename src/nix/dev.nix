@@ -3,8 +3,6 @@
 let
   # NOTE: no aarch64-linux. The static musl build fails to link there, because
   # LuaJIT asks for `__clear_cache` and nothing in the musl toolchain has it.
-  # Linking libgcc might fix it, but only an arm runner can tell, and nobody has
-  # asked for arm yet
   systems = [ "x86_64-linux" ];
 
   # NOTE: the GitHub runner that builds for each system, which is the only
