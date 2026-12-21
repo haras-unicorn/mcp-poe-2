@@ -1217,7 +1217,7 @@ checksum = "59dbb09ed53f8e4f314e353dc6c1853ae5b4c480a668a422657804a544ea9f65"
 
 [[package]]
 name = "mcp-poe-2"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "base64 0.23.1",
@@ -1244,7 +1244,7 @@ dependencies = [
 
 [[package]]
 name = "mcp-poe-2-pob"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "brotli",
